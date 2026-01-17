@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>  <style>
+            body{ background-color:lightgreen;text-align:center;color:black;font-size:100%;}
+        </style>
+        <!--<link rel="stylesheet" type="text/css" href="http://palina.pythonanywhere.com/static/css/mystyle.css">-->
+</head>
+   <body>
+  {%- for category, message in get_flashed_messages(with_categories = true) %}
+         <div class = "alert alert-danger">
+            {{ message }}
+         </div>
+      {%- endfor %}
+
+      <form action = "{{ request.path }}" method = "post"><br><br><br><br>
+         <label for = "add_id">Admission ID</label>
+         <input type = "number" name = "add_id" placeholder = "add_id" ><br><br>
+         <label for = "name">Name</label>
+         <input type = "text" name = "name" placeholder = "name" ><br><br>
+         <label for = "aadhaar">Aadhaar number</label>
+         <input type="number" name="aadhaar" placeholder="aadhaar"><br><br>
+         <label for = "pen">PEN</label>
+         <input type="number" name="pen" placeholder="pen"><br><br>
+         <label for = "dob">Dob</label>
+         <input type = "date" name = "dob" placeholder = "dob" ><br><br>
+         <label for = "doa">Doa</label>
+         <input type="date" name = "doa" placeholder = "doa" ><br><br>
+         <label for = "lastschool">Last school attended</label>
+         <input type = "text" name = "lastschool" placeholder = "lastschool" ><br><br>
+         <label for="classadd">Class admitted </label>
+         <input type="text" name="classadd" placeholder="classadd" ><br><br>
+         <label for="fathername">Father's name</label>
+         <input type="text" name="fathername" placeholder="fathername" ><br><br><br>
+         <input type = "submit" class="btn btn-success" value = "Submit" >
+      </form><br><br>
+      <a href="{{url_for('homepage')}}">Back</a>
+   </body>
+</html>

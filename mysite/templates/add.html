@@ -1,0 +1,45 @@
+<!Doctype html>
+<html>
+<body style="background-color:white">
+<h1> Class IX</h1>
+<h2>Chapter 13</h2>
+<font>
+    Descriptive Type Questions
+    1.Short answer questions
+    a.Who developed C programming language?
+    Ans.Dennis Ritchie developed C programming language.
+    b.From which earlier language has C language been derived?
+    Ans. C language has been derived from the Basic Combined Programming Language(BCPL), also called "B" language.
+    c.What is a comment statement?
+    Ans.A comment statement or line is used by programmers to include short explanation within the source code for better understanding and better readability of the program. A comment begins with '/*' and ends with '*/'.
+    d.What is the advantage of writing a single statement in each line?
+    Ans.The entire main function is written in one line
+    int main(){printf("welcome"); getch(); return 0;}
+    This same code can be written as
+    int main()
+    {
+        printf("welcome");
+        getch();
+        return 0;
+    }
+    Thus we see that when we write a single statement in each line it improves readability.
+    e.Which function is used to print a message in a C program?
+    Ans.The printf() function is used to print a message in a C program.
+    f.Which of the following are valid character constants? ’a’ ‘$’ ‘\n’ ‘\\’ ‘x’Ans.</font>
+<form>
+
+<button onclick="add();return false;"> ADD</button>
+<input type="number" id="1">
+<input type="number" id="2">
+<script>
+function add(){
+	var a=document.getElementById("1").value;
+	var b=document.getElementById("2").value;
+	var x= +a + +b;
+	document.getElementById("addvalue").innerHTML=x;
+	}
+</script>
+<p id="addvalue"></p>
+</form>
+</body>
+</html>

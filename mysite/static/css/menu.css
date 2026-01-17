@@ -1,0 +1,42 @@
+.NavBar{
+    padding: 10px 10px 10px 0px;
+    margin: 0;
+    background-color: #616161;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    font-family: Arial, sans-serif;
+}
+.NavBarList{
+    display: inline;
+    position: relative;
+    padding: 10px;
+    background-color: #616161;
+    color: white;
+    margin: 0;
+}
+.NavBarList:hover{
+    background-color: black;
+}
+.content{
+    display: none;
+    left: 0;
+    margin: 10px 0 0 0;
+    box-shadow: 2px 2px 2px 2px rgba(0,0,0,0.2);
+    z-index: 1;
+}
+.content a{
+    display: block;
+    background-color: white;
+    color: black;
+    min-width: 100px;
+    text-decoration: none;
+    padding: 5px;
+}
+.content a:hover{
+    background-color: #81D4FA;
+}
+.content a:hover .NavBarList{
+    background-color: black;
+}

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+   <body>
+
+      <table>
+         <thead>
+            <tr>
+               <th>Add Id</th>
+               <th>Jan</th>
+               <th>Feb</th>
+               <th>Mar</th>
+               <th>Apr</th>
+               <th>May</th>
+               <th>Jun</th>
+               <th>Hf Ex</th>
+               <th>Jul</th>
+               <th>Aug</th>
+               <th>Sep</th>
+               <th>Oct</th>
+               <th>Nov</th>
+               <th>A Ex</th>
+               <th>Dec</th>
+            </tr>
+         </thead>
+         <tbody>
+          {% for fee_entry in fee_query %}
+             <tr>
+                 <td>{{ fee_entry.add_id}}</td>
+                 <td>{{ fee_entry.jan}}</td>
+                 <td>{{ fee_entry.feb}}</td>
+                 <td>{{ fee_entry.mar}}</td>
+                 <td>{{ fee_entry.apr}}</td>
+                 <td>{{ fee_entry.may}}</td>
+                 <td>{{ fee_entry.jun}}</td>
+                 <td>{{ fee_entry.hf}}</td>
+                 <td>{{ fee_entry.jul}}</td>
+                 <td>{{ fee_entry.aug}}</td>
+                 <td>{{ fee_entry.sep}}</td>
+                 <td>{{ fee_entry.oct}}</td>
+                 <td>{{ fee_entry.nov}}</td>
+                 <td>{{ fee_entry.ae}}</td>
+                 <td>{{ fee_entry.dec}}</td>
+             </tr>
+          {% endfor %}
+         </tbody>
+      </table>
+      <br><br>
+      <a href="{{url_for('homepage')}}">Back</a>
+    </body>
+</html>

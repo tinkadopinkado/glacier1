@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+.dropbtn {
+    background-color: #4CAF50;
+    color: white;
+    padding: 16px;
+    font-size: 16px;
+    border: none;
+    cursor: pointer;
+}
+
+.dropdown {
+    position: middle;
+    display: inline-block;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #f9f9f9;
+    min-width: 160px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    z-index: 1;
+}
+
+.dropdown-content a {
+    color: black;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+}
+
+.dropdown-content a:hover {background-color: #f1f1f1}
+
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+.dropdown:hover .dropbtn {
+    background-color: #3e8e41;
+}
+</style>
+</head>
+<body>
+
+<h2>Student Info</h2>
+
+<div class="dropdown">
+  <button class="dropbtn" align=middle >Entry</button>
+  <div class="dropdown-content">
+    <a href="http://www.learnwithapp.com/student.html">Student</a>
+    <a href="feesentry.html">Fee</a>
+    <a href="#">Create Database</a>
+  </div>
+</div>
+<div class="dropdown">
+  <button class="dropbtn">Report</button>
+  <div class="dropdown-content">
+    <a href="#">Monthly Fee</a>
+    <a href="#">Classwise Fee</a>
+    <a href="#">Paid list</a>
+    <a href="#">Unpaid list</a>
+    <a href="#">Daily collection</a>
+  </div>
+</div>
+
+<p><strong>Note:</strong> We use href="#" for test links. In a real web site this would be URLs.</p>
+
+</body>
+</html>

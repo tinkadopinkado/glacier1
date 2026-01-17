@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang = "en">
+<head>
+    <title>Students of Glacier</title>
+</head>
+<body>
+      <table>
+         <thead>
+            <tr>
+               <th>Add Id</th>
+               <th>Name</th>
+               <th>Aadhaar</th>
+               <th>PEN</th>
+               <th>Date of birth</th>
+               <th>Date of add</th>
+               <th>School last attended</th>
+               <th>Admitted to Class</th>
+               <th>Fathers name</th>
+
+            </tr>
+         </thead>
+
+         <tbody>
+            {% for student in students %}
+               <tr>
+                  <td>{{ student.add_id }}</td>
+                  <td>{{ student.name }}</td>
+                  <td>{{ student.aadhaar}}</td>
+                  <td>{{student.pen}}</td>
+                  <td>{{ student.dob }}</td>
+                  <td>{{ student.doa }}</td>
+                  <td>{{ student.lastschool }}</td>
+                  <td>{{ student.classadd }}</td>
+                  <td>{{ student.fathername }}</td>
+               </tr>
+            {% endfor %}
+         </tbody>
+      </table>
+<br><br>
+      <a href="homepage.html">Back</a>
+   </body>
+</html>

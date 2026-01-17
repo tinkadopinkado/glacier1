@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+     <head>
+        <title>Display Selected HTML Table TR Values In Input Text</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <style>
+            table tr:not(:first-child){
+                cursor: pointer;transition: all .25s ease-in-out;
+            }
+            table tr:not(:first-child):hover{background-color: #ddd;}
+        </style>
+
+    </head>
+   <body>
+      <h3>Students - Flask SQLAlchemy example</h3>
+      <hr/>
+
+      {%- for category, message in get_flashed_messages(with_categories = true) %}
+         <div class = "alert alert-danger">
+            {{ message }}
+         </div>
+      {%- endfor %}
+      <form action = "{{ request.path }}" method = "post">
+         <label for ="year_id">Year id</label><br>
+         <input type = "number" name = "year_id" id = "year_id" ><br>
+         <label for = "add_id">Addmission ID</label><br>
+         <input type = "number" name = "add_id" id = "add_id" ><br>
+         <label for = "jan">Jan</label><br>
+         <input type = "date" name = "jan" id = "jan" ><br>
+         <label for = "feb">Feb</label><br>
+         <input type = "date" name = "feb" id = "feb" ><br>
+         <label for = "mar">Mar</label><br>
+         <input type = "date" name = "mar" id = "mar" ><br>
+         <label for = "apr">Apr</label><br>
+         <input type = "date" name = "apr" id = "apr" ><br>
+         <label for = "may">May</label><br>
+         <input type="date" name = "may" id = "may" ><br>
+         <label for = "jun">Jun</label><br>
+         <input type = "date" name = "jun" id = "jun" ><br>
+         <label for = "hf">Half Yearly</label><br>
+         <input type = "date" name = "hf" id = "hf" ><br>
+         <label for = "jul">July</label><br>
+         <input type = "date" name = "jul" id = "jul" ><br>
+         <label for = "aug">Aug</label><br>
+         <input type = "date" name = "aug" id = "aug" ><br>
+         <label for = "sep">Sep</label><br>
+         <input type = "date" name = "sep" id = "sep" ><br>
+         <label for = "oct">Oct</label><br>
+         <input type = "date" name = "oct" id = "oct" ><br>
+         <label for = "nov">Nov</label><br>
+         <input type = "date" name = "nov" id = "nov" ><br>
+         <label for = "ae">Annual Exam</label><br>
+         <input type = "date" name = "ae" id = "ae" ><br>
+         <label for = "decb">Dec</label><br>
+         <input type="date" name="decb" id="decb" ><br>
+         <input type = "submit" class="btn btn-success" value = "Submit" >
+      </form>
+      <table id="table" border="1">
+         <thead>
+            <tr>
+               <th>Year ID</th>
+               <th>Add Id</th>
+               <th>Jan</th>
+               <th>Feb</th>
+               <th>Mar</th>
+               <th>Apr</th>
+               <th>May</th>
+               <th>Jun</th>
+               <th>Hf Ex</th>
+               <th>Jul</th>
+               <th>Aug</th>
+               <th>Sep</th>
+               <th>Oct</th>
+               <th>Nov</th>
+               <th>A Ex</th>
+               <th>Dec</th>
+            </tr>
+         </thead>
+         <tbody>
+          {% for fee_entry in fee %}
+             <tr><td>{{ fee_entry.year_id}}</td>
+                 <td>{{ fee_entry.add_id}}</td>
+                 <td>{{ fee_entry.jan}}</td>
+                 <td>{{ fee_entry.feb}}</td>
+                 <td>{{ fee_entry.mar}}</td>
+                 <td>{{ fee_entry.apr}}</td>
+                 <td>{{ fee_entry.may}}</td>
+                 <td>{{ fee_entry.jun}}</td>
+                 <td>{{ fee_entry.hf}}</td>
+                 <td>{{ fee_entry.jul}}</td>
+                 <td>{{ fee_entry.aug}}</td>
+                 <td>{{ fee_entry.sep}}</td>
+                 <td>{{ fee_entry.oct}}</td>
+                 <td>{{ fee_entry.nov}}</td>
+                 <td>{{ fee_entry.ae}}</td>
+                 <td>{{ fee_entry.decb}}</td>
+             </tr>
+          {% endfor %}
+         </tbody>
+
+    <!--     <tbody>
+            {% for student in students %}
+               <tr>
+                  <td>{{ student.add_id }}</td>
+                  <td>{{ student.name }}</td>
+                  <td>{{ student.dob }}</td>
+                  <td>{{ student.doa }}</td>
+                  <td>{{ student.lastschool }}</td>
+                  <td>{{ student.classadd }}</td>
+                  <td>{{ student.fathername }}</td>
+               </tr>
+            {% endfor %}
+         </tbody>-->
+      </table>
+    <script>
+
+                var table = document.getElementById('table');
+
+                for(var i = 1; i < table.rows.length; i++)
+                {
+                    table.rows[i].onclick = function()
+                    {
+                         //rIndex = this.rowIndex;
+                         document.getElementById("year_id").value = this.cells[0].innerHTML;
+                         document.getElementById("add_id").value = this.cells[1].innerHTML;
+                         document.getElementById("jan").value = this.cells[2].innerHTML;
+                         document.getElementById("feb").value = this.cells[3].innerHTML;
+                         document.getElementById("mar").value = this.cells[4].innerHTML;
+                         document.getElementById("apr").value = this.cells[5].innerHTML;
+                         document.getElementById("may").value = this.cells[6].innerHTML;
+                         document.getElementById("jun").value = this.cells[7].innerHTML;
+                         document.getElementById("hf").value = this.cells[8].innerHTML;
+                         document.getElementById("jul").value = this.cells[9].innerHTML;
+                         document.getElementById("aug").value = this.cells[10].innerHTML;
+                         document.getElementById("sep").value = this.cells[11].innerHTML;
+                         document.getElementById("oct").value = this.cells[12].innerHTML;
+                         document.getElementById("nov").value = this.cells[13].innerHTML;
+                         document.getElementById("ae").value = this.cells[14].innerHTML;
+                         document.getElementById("decb").value = this.cells[15].innerHTML;
+                    };
+                }
+
+    </script>
+<br><br>
+      <a href="{{url_for('fee_entry1')}}">Back</a>
+
+   </body>
+</html>
